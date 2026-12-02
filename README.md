@@ -1,211 +1,419 @@
-# Freedom S: An Omeka S Theme
+# Robbins Custom Theme for Omeka S
+## Robbins Library Digital Projects (RLDP)
 
-[![release v1.2.0](https://img.shields.io/badge/release-v1.2.0-blue?logo=git)](https://github.com/omeka-s-themes/freedom/releases/latest)
-[![Omeka v4.2.0+](https://img.shields.io/badge/Omeka-v4.2.0+-darkred.svg?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMiIgdmlld0JveD0iMCAwIDM4NCAyNDAiIHdpZHRoPSIzODQiIGhlaWdodD0iMjQwIj4KCTxzdHlsZT4KCQkuczAgeyBvcGFjaXR5OiAxO2ZpbGw6ICNmZmZmZmYgfSAKCTwvc3R5bGU+Cgk8cGF0aCBpZD0iUGF0aCAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsYXNzPSJzMCIgZD0ibTAgMGgzODR2MjQwaC0zODR6bTcuMDIgMTc3LjVjNy44LTIzLjI1IDEzLjE3LTM2LjMgMTYuOTctNDQgMy43OS03LjcgOS45OC0xOC43MiAxMy43Ni0yNC41IDMuNzgtNS43OCAxMC41LTE1IDE0Ljk0LTIwLjUgNC40My01LjUgMTMuMTgtMTQuOTYgMTkuNDMtMjEuMDEgNi4yNi02LjA2IDE0Ljk4LTEzLjc2IDE5LjM4LTE3LjExIDQuNC0zLjM1IDEyLjI4LTguOSAxNy41LTEyLjM0IDUuMjItMy40NCAxNi4yNS05LjU3IDI0LjUtMTMuNjMgOC4yNS00LjA2IDIxLjA3LTkuNDEgMjguNS0xMS44OGwxMy41LTQuNS0xNjguNS0wLjAzem0yODQuOTgtMTY3LjExYzMuMDIgMS4yNiA4Ljg3IDQuMDEgMTMgNi4wOSA0LjEyIDIuMDggMTEuMzEgNi4zMiAxNS45NyA5LjQxIDQuNjYgMy4wOCAxMy4xNiAxMC4xMSAxOC44NyAxNS42MSA1LjcyIDUuNSAxMy4xIDEzLjYgMTYuNCAxOCAzLjMgNC40IDcuODMgMTEuMTUgMTAuMDggMTUgMi4yNCAzLjg1IDYgMTEuNSA4LjM2IDE3bDQuMjggMTAgMC4wNC05My41LTkyLjUgMC4wOHptLTEwMiA0LjE5Yy00LjEzIDAuOTEtMTEuMzMgMi43NC0xNiA0LjA3LTQuNjggMS4zMy0xMi43OCA0LjA1LTE4IDYuMDQtNS4yMyAxLjk4LTE0LjQ1IDYuMDgtMjAuNSA5LjEtNi4wNSAzLjAyLTEzLjkzIDcuMzEtMTcuNSA5LjU0LTMuNTggMi4yMi0xMS42OCA3Ljg4LTE4IDEyLjU3LTYuMzMgNC42OS0xNi45MiAxMy45NC0yMy41NCAyMC41Ny02LjYyIDYuNjItMTUgMTUuODYtMTguNjMgMjAuNTQtMy42MiA0LjY3LTkuMDYgMTIuMzItMTIuMSAxNy0zLjA0IDQuNjctOC4wMSAxMy4yMi0xMS4wNCAxOS0zLjAzIDUuNzctNy42MiAxNS45LTEwLjIgMjIuNS0yLjU5IDYuNi02LjE5IDE3Ljg1LTguMDIgMjUtMS44MyA3LjE1LTQgMTcuNzItNC44NCAyMy41LTAuODMgNS43Ny0xLjg4IDE1LjExLTIuMzIgMjAuNzZsLTAuODEgMTAuMjUgMjI1LjUtMC4wMXYtMjI1Yy0xMi43OSAwLjE2LTIxIDAuODEtMjYuNSAxLjU2LTUuNSAwLjc1LTEzLjM4IDIuMS0xNy41IDMuMDF6bTUxIDEzMS40M2gxMzZjLTAuODctMTEuMjQtMS44MS0xOC4zMy0yLjY1LTIzLTAuODQtNC42OC0yLjY3LTEyLjEtNC4wNi0xNi41LTEuNC00LjQtNC4zMS0xMS44My02LjQ3LTE2LjUtMi4xNy00LjY4LTYuOTEtMTMtMTAuNTYtMTguNS00LjI5LTYuNDktMTAuNTEtMTMuODgtMTcuNjktMjEuMDQtNi4yNS02LjIyLTE0Ljc4LTEzLjQ5LTE5LjU3LTE2LjY3LTQuNjgtMy4wOS0xMi43OC03LjcxLTE4LTEwLjI1LTUuMjMtMi41NS0xMy43OC01Ljk1LTE5LTcuNTYtNS4yMy0xLjYxLTEzLjU1LTMuNjItMTguNS00LjQ3LTQuOTUtMC44NC0xMS4zNy0xLjUzLTE0LjI1LTEuNTJsLTUuMjUgMC4wMXptLTAuMDEgMTguNWMzLjg4LTUuODEgNi42OS04LjYzIDguNzYtMTAuMDFsMy43NS0yLjUtMTIuNSAwLjAxem01NS4wMSA2OC41YzQuNjUgMCA5LjQ4LTAuNzIgMTMuNzUtMS41OSA0LjI2LTAuODcgMTEuMTItMi45OSAxNS4yNS00LjcxIDQuMTItMS43MSAxMC42NS01LjIzIDE0LjUtNy44IDMuODUtMi41OCAxMC4xNi04IDE0LjAzLTEyLjA0IDMuODctNC4wNSA4LjkyLTEwLjUxIDExLjIxLTE0LjM2IDIuMy0zLjg1IDUuMzItMTAuMDQgNi43MS0xMy43NSAxLjQtMy43MSAzLjIzLTEwLjY5IDQuMDYtMTUuNSAwLjgzLTQuODEgMS41LTkuMzEgMS41LTEwLTAuMDEtMC45OC04Ljc5LTEuMjUtNDAuNTEtMS4yNWgtNDAuNXptLTIxLTY3YzEyLjU1IDAgMTQtMC4zMSAxNC0xLjUgMC0wLjgzLTEuMjQtMi45My0yLjc1LTQuNjctMS41Mi0xLjc0LTQuMjItMy43Ny02LTQuNS0xLjc5LTAuNzMtMy43LTEuMzMtNC4yNS0xLjMzLTAuNTYgMC0xIDIuNjYtMSA2em0tMjEuMjEtNS40OGMtMi43OSAxLjk2LTUuMjYgNC45NS03LjA1IDguNS0xLjUyIDMuMDEtMi43NiA2LjcyLTIuNzUgOC4yM2wwLjAxIDIuNzVoMjVjMC0yMy43Ny0wLjE4LTI0Ljk5LTEuNzUtMjQuOTMtMC45NyAwLjA1LTMuNDIgMC42MS01LjQ2IDEuMjUtMi4wNCAwLjY1LTUuNjQgMi41NC04IDQuMnptMjkuNDYgMTguNTFjMC42OCAwLjAyIDEuOTctMC43NyAyLjg0LTEuNzUgMC44OC0wLjk4IDEuOS0yLjM0IDIuMjUtMy4wMyAwLjQ3LTAuODktMC4zNi0xLjI1LTIuODQtMS4yNS0zLjIzIDAtMy41IDAuMjQtMy41IDMgMCAxLjcxIDAuNTMgMy4wMSAxLjI1IDMuMDN6bS0zOC4wMSAxMy4yMmMwLjMgMy40NCAxLjU3IDguOTUgMi44NCAxMi4yNSAxLjI3IDMuMyA0LjE2IDguMjUgNi40MiAxMSAyLjI2IDIuNzUgNi4zNCA2LjY3IDkuMDYgOC43MiAyLjcxIDIuMDQgNy4xOSA0LjU5IDkuOTQgNS42NSAyLjc1IDEuMDYgNy4zNyAyLjMxIDEwLjI2IDIuNzhsNS4yNyAwLjg1LTAuMDMtNDcuNWgtNDQuM3ptMTI1Ljk1IDcuMjVjLTMuMjMgNC45NS04LjMgMTEuNS0xMS4yOCAxNC41NS0yLjk4IDMuMDUtNy44OSA3LjQyLTEwLjkxIDkuNy0zLjAzIDIuMjktOC40MyA1Ljc0LTEyIDcuNjhsLTYuNSAzLjUyIDQ4LjUgMC4wNWMwLTM3Ljk4LTAuMTktNDktMC40MS00OS0wLjIzIDAtMC42NiAxLjAxLTAuOTcgMi4yNS0wLjMxIDEuMjQtMy4yIDYuMy02LjQzIDExLjI1em0tMTMwLjE5IDM1LjVoMjFjLTcuMzctNi4wMS0xMC45My05LjI4LTEyLjY4LTExLjEzLTEuNzUtMS44Ni00LjM0LTUuNC01Ljc0LTcuODdsLTIuNTYtNC41eiIvPgo8L3N2Zz4=)](https://github.com/omeka/omeka-s/releases/latest)
-[![PHP v8.1+](https://img.shields.io/badge/PHP-v8.1+-605F8E?logo=php)](https://github.com/omeka-s-themes/freedom)
+## Overview
 
-An Omeka S theme offering a variety of customization options and a clean design, built using modular styling and a mobile-first approach, with a modern and accessible UX/UI.
+The **Robbins Custom Theme** is a customized Omeka S theme developed for Robbins Library Digital Projects (RLDP).
 
-![Freedom Theme](https://github.com/omeka-s-themes/freedom/blob/master/theme.jpg?raw=true)
+This repository is based on the [Freedom S theme](https://github.com/omeka-s-themes/freedom), developed by the Omeka team. It extends the original theme with custom PHP, HTML, CSS, and JavaScript functionality to support the specific content presentation and metadata requirements of RLDP.
+
+The primary customization is a collection of item-display overrides located in:
+
+```text
+view/omeka/site/item/
+```
+
+These overrides provide item-type-specific display templates for RLDP content while preserving the standard Omeka S page structure and theme behavior.
+
+The item-display architecture was refactored from a single large `show.phtml` file into separate templates. This approach improves maintainability, simplifies troubleshooting, and reduces the risk of introducing errors when making future changes.
+
+For detailed technical architecture, Omeka-specific implementation notes, maintenance guidance, and regression testing information, see the [RLDP Item Display Developer Guide](docs/RLDP-item-display-developer-guide.md).
+
+---
+
+## Technology Stack
+
+- PHP
+- Omeka S
+- Omeka S Theme Framework
+- Omeka API
+- HTML
+- CSS / Sass
+- JavaScript
+
+---
+
+## Repository Structure
+
+The repository follows the standard Omeka S theme directory structure.
+
+```text
+Robbins-Custom-theme/
+│
+├── asset/
+│   ├── css/
+│   ├── js/
+│   └── img/
+│
+├── config/
+│   └── theme.ini
+│
+├── docs/
+│   ├── RLDP-item-display-developer-guide.md
+│   └── CSS-GUIDE.md
+│
+├── view/
+│   ├── common/
+│   └── omeka/
+│       └── site/
+│           └── item/
+│               ├── show.phtml
+│               ├── helpers.php
+│               └── item-display/
+│                   ├── creator.phtml
+│                   ├── genre.phtml
+│                   ├── image.phtml
+│                   ├── publication.phtml
+│                   ├── text.phtml
+│                   └── theme.phtml
+│
+├── sass/
+│
+├── README.md
+└── LICENSE
+```
+
+*Note: The structure above highlights the primary files and directories relevant to the theme and custom item displays. Additional files may exist.*
+
+---
+
+## RLDP Custom Item Displays
+
+### Architecture
+
+The custom item-display system provides separate display templates for different RLDP item types.
+
+The high-level display flow is:
+
+```text
+Item Request
+     ↓
+show.phtml
+     ↓
+helpers.php
+     ↓
+Item-Type Display Template
+     ↓
+Rendered Page
+```
+
+### Key Components
+
+| File | Responsibility |
+|---|---|
+| `show.phtml` | Identifies the item type and routes the request to the appropriate display template. |
+| `helpers.php` | Provides shared utility functions for metadata formatting, linked resources, and relationship processing. |
+| `creator.phtml` | Displays creator records. |
+| `genre.phtml` | Displays genre records. |
+| `image.phtml` | Displays image records. |
+| `publication.phtml` | Displays publication records. |
+| `text.phtml` | Displays text records. |
+| `theme.phtml` | Displays character, creature, motif, and place records. |
+
+### Item-Type Routing
+
+Routing is currently based on RLDP item sets.
+
+| Item Type | Display Template |
+|---|---|
+| Character | `theme.phtml` |
+| Creator | `creator.phtml` |
+| Creature | `theme.phtml` |
+| Genre | `genre.phtml` |
+| Image | `image.phtml` |
+| Motif | `theme.phtml` |
+| Place | `theme.phtml` |
+| Publication | `publication.phtml` |
+| Text | `text.phtml` |
+
+The `show.phtml` template identifies the appropriate RLDP item set and loads the corresponding display template.
+
+Characters, Creatures, Motifs, and Places share the same display implementation because their metadata structures are substantially similar.
+
+---
+
+## Custom Display Functionality
+
+### Creator Display
+
+The creator template handles:
+
+- Creator metadata.
+- Name variants and pseudonyms.
+- Biography and bibliography.
+- Related works.
+- Contributor-role displays.
+- Essay attribution.
+
+### Genre Display
+
+The genre template handles:
+
+- Genre metadata.
+- Related texts.
+- Related publications.
+
+### Image Display
+
+The image template handles:
+
+- Image display and rendering.
+- Image metadata.
+- Related artists.
+- Related publications.
+
+### Publication Display
+
+The publication template handles:
+
+- Publication metadata.
+- Contributor information.
+- Publication citation display.
+- Related texts.
+- METS URL redirects.
+
+### Text Display
+
+The text template handles:
+
+- Bibliographic metadata.
+- Indexing metadata.
+- Parent publication relationships.
+- Date inheritance.
+- Full-text display.
+- METS URL redirects.
+
+### Theme Display
+
+The theme template handles four RLDP item types:
+
+- Character
+- Creature
+- Motif
+- Place
+
+Its functionality includes:
+
+- Essay displays.
+- Image displays.
+- Bibliographies.
+- Related texts and publications.
+
+---
+
+## Configuration and Shared Resources
+
+### Shared Helpers
+
+The `helpers.php` file provides shared functions used throughout the custom item-display templates.
+
+Current functionality includes:
+
+- Date formatting for RLDP metadata.
+- Linked-resource display helpers.
+- Utility functions for relationship processing.
+
+These helpers are loaded once by `show.phtml` and are available to all item-display templates.
+
+When adding new functionality, consider whether it should be implemented as a shared helper rather than duplicating the same logic across multiple templates.
+
+### Custom CSS
+
+Custom styling is maintained in the Omeka S Theme CSS Editor and is not stored within the item-display directory.
+
+For styling documentation and maintenance guidance, see:
+
+[CSS-GUIDE.md](docs/CSS-GUIDE.md)
+
+### Original Freedom S Functionality
+
+The Robbins Custom Theme retains functionality inherited from the original Freedom S theme, including:
+
+- Responsive page layouts.
+- Configurable headers and footers.
+- Navigation settings.
+- Customizable logos and banners.
+- Social media links.
+- Media display settings.
+- Resource tags.
+- Browse page layout options.
+- Theme color settings.
+
+For additional information about inherited theme functionality, refer to the [original Freedom S repository](https://github.com/omeka-s-themes/freedom).
+
+---
 
 ## Installation
 
-For basic out-of-the-box use of the theme, follow the [Omeka S User Manual instructions for installing themes](https://omeka.org/s/docs/user-manual/sites/site_theme/#installing-themes).
+### Requirements
 
-For more advanced use, such as customizing the theme with Sass, you'll need to install the tools with [NodeJS](https://nodejs.org/en/) (20.19 or greater). Navigate to your theme directory and run `npm install`.
+The theme inherits the following requirements from Freedom S:
 
-## Theme settings
+- Omeka S 4.2.0 or later.
+- PHP 8.1 or later.
 
-### General Settings
+### Installing the Theme
 
-- Theme's Primary Color: The color to be used as the theme's primary color. The default value is #cb4b06 (RGB 203, 75, 6).
+1. Navigate to the `themes` directory in your Omeka S installation.
 
-- Theme's Secondary Color: The color to be used as the theme's secondary color for backgrounds. The default value is #394f68 (RGB 57, 79, 104).
+2. Clone this repository:
 
-- Theme's Accent Color: The color to be used as the theme's accent color. The default value is #394f68 (RGB 57, 79, 104).
+   ```bash
+   git clone https://github.com/lvu3/Robbins-Custom-theme.git Robbins
+   ```
 
-- Theme's Link Color: The color to be used for links. For accessibility, it should have a contrast ratio of at least 3:1 with the body text (#666) and 4.5:1 with the background. The default value is #031831 (RGB 3, 24, 49).
+3. Verify that the theme directory is located under:
 
-### Header Layout
-- Inline logo and menu
-- Centered logo and menu
+   ```text
+   omeka-s/
+   └── themes/
+       └── Robbins/
+   ```
 
-### Top Navigation Depth
-Maximum number of levels to show in the site's top navigation bar. Set to 0 to show all levels.
+4. Log in to the Omeka S administrative dashboard.
 
-### Logo
-A custom logo (SVG, JPG, PNG)
+5. Navigate to the appropriate site's **Site Settings → Theme** section.
 
-### Banner
-- Banner image
-- Heading
-- Description
-- Content position
-- Banner width
-- Banner height
-- Banner height for mobile devices
-- Banner image vertical position within the wrapper
-- Banner image horizontal position within the wrapper
+6. Select the Robbins Custom Theme and save your changes.
 
-### Footer
-- Footer Logo
-- Footer Site description
-- Footer Menu
-- Footer Menu Depth
-- Footer Content
-- Footer Copyright
+---
 
-### Social Media
-- Facebook
-- Twitter
-- LinkedIn
-- Instagram
-- Youtube
-- Mastodon
+## Development and Maintenance
 
-### Media Settings
-- Decorative border for Media and/or Assets
-- Media Caption in Viewer: caption content (None, Title or Description) shown when a media is viewed in fullscreen
+### Modifying Item Templates
 
-### Resource Tags
-- Show tags based on Resource Type or Class
+When making changes to RLDP item displays, work primarily within:
 
-### Browse Settings
-- Layout for Browse Pages
-- Truncate Body Property
-
-## Resource Page Blocks
-
-In addition to the blocks provided by Omeka S, the theme provides the following block for item pages:
-
-- Primary media: Displays the item's primary media.
-
-## Customizing the Theme
-
-If you want to customize the site with your own CSS, the [CSS Editor](https://omeka.org/s/modules/CSSEditor/) module allows site administrators to write style overrides.
-
-For advanced CSS and Sass users, this theme includes variables and mixins for managing and extending many styles.
-
-### Sass Tasks
-
-Run these commands within the theme's root directory.
-
-* **npm run start**: While this task runs, it watches for changes to sass files and recompiles the CSS.
-* **gulp css**: This is the one-off task for compiling the current Sass/CSS.
-* **gulp css:watch**: This task watches for changes in the Sass, then compiles the CSS.
-
-### Sass File Structure
-
-```bash
-sass
-    ├── abstracts
-    │   ├── mixins
-    │   └── variables
-    │       ├── breakpoints
-    │       ├── colors
-    │       ├── layout
-    │       └── typography
-    ├── base
-    │   ├── elements
-    │   │   ├── body
-    │   │   ├── buttons
-    │   │   ├── caption
-    │   │   ├── fields
-    │   │   ├── hr
-    │   │   ├── icons
-    │   │   ├── language-tag
-    │   │   ├── links
-    │   │   ├── lists
-    │   │   ├── media
-    │   │   ├── resource-description
-    │   │   ├── resource-tag
-    │   │   ├── tables
-    │   │   ├── titles
-    │   │   └── tooltip
-    │   ├── layout
-    │   │   ├── layout
-    │   │   └── regions
-    │   └── typography
-    │       ├── copy
-    │       ├── headings
-    │       └── typography
-    ├── components
-    │   ├── accordion
-    │   ├── advanced-search
-    │   ├── annotation
-    │   ├── banner
-    │   ├── blocks
-    │   │   ├── assets
-    │   │   ├── browse-preview
-    │   │   ├── carousel
-    │   │   ├── collecting
-    │   │   ├── item-showcase
-    │   │   ├── item-with-metadata
-    │   │   ├── list-of-sites
-    │   │   ├── media-embed
-    │   │   └── table-of-contents
-    │   ├── breadcrumbs
-    │   ├── facets
-    │   ├── footer
-    │   ├── header
-    │   ├── hierarchy
-    │   ├── linked-resources
-    │   ├── local-contexts
-    │   ├── mapping
-    │   ├── metadata
-    │   ├── navigation
-    │   │   ├── menu-drawer
-    │   │   └── navigation
-    │   ├── pagination
-    │   │   ├── page-pagination
-    │   │   ├── pagination
-    │   │   └── resources-pagination
-    │   ├── resources
-    │   │   ├── browse-controls
-    │   │   ├── resource-grid
-    │   │   └── resource-list
-    │   ├── search-results
-    │   ├── uri-dereferencer
-    │   └── user-bar
-    ├── generic
-    │   ├── box-sizing
-    │   ├── collapse
-    │   ├── fonts
-    │   └── normalize
-    └── utilities
-        ├── accessibility
-        ├── alignments
-        └── clearfix
+```text
+view/omeka/site/item/
 ```
 
-## Utility classes
-Freedom S offers a set of predefined utiliy classes that will help you to add styles to certain elements by just assigning them these classes.
+Before modifying a template:
 
-You can even combine multiple utility classes.
+- Review the existing PHP implementation.
+- Check whether shared functionality already exists in `helpers.php`.
+- Review the corresponding original Omeka S template when necessary.
+- Preserve existing metadata and relationship processing.
+- Test the affected item types after making changes.
 
-- `inline`
-- `alignleft`
-- `alignright`
-- `aligncenter`
-- `alignfull`
-- `alignwide`
-- `alignnarrow`
-- `textleft`
-- `textright`
-- `textcenter`
-- `clearfix`
-- `screen-reader-text`
+The original Omeka S item templates can be found in the Omeka S application directory:
 
+```text
+application/view/omeka/site/item/
+```
 
-## Copyright
-Freedom S is Copyright © 2023-present Corporation for Digital Scholarship, Vienna, Virginia, USA http://digitalscholar.org
+Theme-level templates override the corresponding default Omeka S view templates.
 
-The Corporation for Digital Scholarship distributes the Omeka source code
-under the GNU General Public License, version 3 (GPLv3). The full text
-of this license is given in the license file.
+### Updating CSS and Sass
 
-The Omeka name is a registered trademark of the Corporation for Digital Scholarship.
+For developers working with Sass, Node.js and npm are required.
 
-Third-party copyright in this distribution is noted where applicable.
+Install dependencies from the theme root directory:
 
-All rights not expressly granted are reserved.
+```bash
+npm install
+```
+
+Available development tasks include:
+
+```bash
+npm run start
+```
+
+Starts the development watcher and recompiles Sass files when changes are detected.
+
+```bash
+gulp css
+```
+
+Compiles the current Sass/CSS files.
+
+```bash
+gulp css:watch
+```
+
+Watches Sass files and recompiles CSS when changes are detected.
+
+### Version Control and Upstream Updates
+
+This repository is maintained separately from the original Freedom S theme.
+
+When incorporating changes from Freedom S or Omeka S:
+
+1. Review the upstream changes.
+2. Identify modifications affecting customized item templates.
+3. Compare the original and customized template files.
+4. Merge updates carefully to preserve RLDP-specific functionality.
+5. Test the theme before deploying changes to production.
+
+**Important:** Avoid replacing the entire `view/omeka/site/item/` directory with upstream files without first reviewing the custom modifications.
+
+---
+
+## Testing and Regression Checklist
+
+After making changes to item-display functionality, verify the following:
+
+- [ ] Pages load without PHP errors.
+- [ ] Metadata displays correctly.
+- [ ] Empty metadata does not create blank labels.
+- [ ] Related-resource links function correctly.
+- [ ] Dates display correctly.
+- [ ] Text date inheritance works.
+- [ ] Lists remain properly sorted.
+- [ ] Image and no-image layouts render correctly.
+- [ ] Responsive layouts function properly.
+- [ ] METS redirects continue working as expected.
+
+Test multiple item types whenever shared helpers or routing logic are modified.
+
+For additional technical testing guidance, refer to the [RLDP Item Display Developer Guide](docs/RLDP-item-display-developer-guide.md).
+
+---
+
+## Future Improvements
+
+Potential areas for future development include:
+
+- Review and remove unused helper functions where appropriate.
+- Consider replacing project-specific item-set routing with Resource Template-based routing.
+- Continue improving shared helper functions to reduce duplicated code.
+- Expand regression testing as additional item-display functionality is introduced.
+
+---
+
+## Related Documentation
+
+- [RLDP Item Display Developer Guide](docs/RLDP-item-display-developer-guide.md)
+- [CSS Guide](docs/CSS-GUIDE.md)
+- [Omeka S Documentation](https://omeka.org/s/docs/user-manual/)
+- [Freedom S Theme Repository](https://github.com/omeka-s-themes/freedom)
+- [Robbins Custom Theme Repository](https://github.com/lvu3/Robbins-Custom-theme)
+
+---
+
+## Credits and Acknowledgments
+
+This theme is based on [Freedom S](https://github.com/omeka-s-themes/freedom), developed by the Omeka team.
+
+Additional PHP, HTML, CSS, and JavaScript customizations were developed to support the content presentation and metadata requirements of Robbins Library Digital Projects.
+
+- **Original Theme:** Freedom S
+- **Platform:** Omeka S
+- **Custom Project:** Robbins Library Digital Projects (RLDP)
+- **Repository:** [Robbins Custom Theme](https://github.com/lvu3/Robbins-Custom-theme)
+
+Please refer to the repository's LICENSE file for applicable licensing and redistribution terms.
+
+---
+
+## Contacts
+
+**Business Owner:**  
+Robbins Library
+
+**Technical Lead:**  
+Digital Initiatives / Digital Scholarship
+
+**Support Team:**  
+Digital Initiatives / Digital Scholarship
